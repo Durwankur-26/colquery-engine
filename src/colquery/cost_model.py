@@ -52,7 +52,7 @@ def fit_cost_models(bench_df: pd.DataFrame) -> dict:
 
     pipe = Pipeline([
         ("pre", ColumnTransformer([("num", StandardScaler(), feats)])),
-        ("reg", HistGradientBoostingRegressor(max_depth=3, random_state=42)),
+        ("reg", HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=5, random_state=42)),
     ])
     pipe.fit(X_tr, y_tr)
     preds = pipe.predict(X_te)
